@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UPEM Ecatepec – Contacto</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="Imagenes/UPEM-logo-784A67A1A2-seeklogo.com.png" alt="UPEM" class="logo">
+      <div class="brand-text">
+        <h1>UPEM Ecatepec</h1>
+        <p>"Educación constante, Servicio de Excelencia"</p>
+        <p>Universidad Privada del Estado de México – Campus Ecatepec</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="AcercaUpem.html">Acerca de</a>
+      <a href="PorqueElegirnos.html">¿Por qué elegirnos?</a>
+      <a href="Carreras.html">Carreras</a>
+      <a href="CalcuBeca.html">Calcula tu beca</a>
+      <a href="Contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>Contacto</h2>
+      <div class="contact-grid">
+        <div class="mascot-card card">
+          <img src="Imagenes/Chema-removebg-preview.png" alt="Mascota de la UPEM" style="max-width: 100%; height: auto; display: block; margin: 0 auto;"/>
+        </div>
+        <form id="contacto" class="card" action="https://formspree.io/f/xblknzon" method="POST">
+          <div class="form-row">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" required/>
+          </div>
+          <div class="form-row">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" required/>
+          </div>
+          <div class="form-row">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+          </div>
+          <button class="btn" type="submit">Enviar</button>
+          <p id="contact-status" class="muted"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> UPEM Ecatepec — Proyecto académico</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

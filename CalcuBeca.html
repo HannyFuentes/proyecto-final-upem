@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>UPEM Ecatepec – Calcula tu beca</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="brand">
+      <img src="Imagenes/UPEM-logo-784A67A1A2-seeklogo.com.png" alt="UPEM" class="logo">
+            <div class="brand-text">
+                <h1>UPEM Ecatepec</h1>
+                <p>Universidad Privada del Estado de México – Campus Ecatepec</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Inicio</a>
+            <a href="AcercaUpem.html">Acerca de</a>
+            <a href="PorqueElegirnos.html">¿Por qué elegirnos?</a>
+            <a href="Carreras.html">Carreras</a>
+            <a href="CalcuBeca.html">Calcula tu beca</a>
+            <a href="Contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <h2>Calcula tu beca</h2>
+            <div class="card" style="margin-bottom: 30px;">
+                <h3>Becas por Promedio</h3>
+                <p>En la UPEM, valoramos el esfuerzo académico de nuestros futuros estudiantes. Por ello, ofrecemos un programa de becas basado en el promedio de tu preparatoria. Para mantener tu beca durante toda la carrera, solo necesitas mantener un promedio mínimo de 8.5 en tus estudios universitarios.</p>
+                <p>A continuación, usa la calculadora para estimar el monto de tu beca y la colegiatura final que pagarías.</p>
+            </div>
+            <form id="beca-form" class="card">
+                <div class="form-row">
+                    <label for="carrera">Carrera</label>
+                    <select id="carrera" name="carrera" required>
+                        <optgroup label="Coleg. regular">
+                            <option>Arquitectura</option>
+                            <option>Diseño Gráfico</option>
+                            <option>Diseño de Modas</option>
+                            <option>Pedagogía</option>
+                            <option>Psicología</option>
+                            <option>Administración de Empresas</option>
+                            <option>Ciencias de la Comunicación</option>
+                            <option>Contaduría Pública</option>
+                            <option>Derecho</option>
+                            <option>Informática</option>
+                            <option>Ingeniería Industrial</option>
+                            <option>Ingeniería en Sistemas</option>
+                            <option>Mercadotecnia</option>
+                            <option>Turismo</option>
+                            <option>Nutrición</option>
+                        </optgroup>
+                        <optgroup label="Coleg. especializada">
+                            <option>Gastronomía</option>
+                            <option>Criminalística</option>
+                            <option>Criminología</option>
+                            <option>Odontología</option>
+                            <option>Terapia Física y Rehabilitación</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="modalidad">Modalidad</label>
+                    <select id="modalidad" name="modalidad" required>
+                        <option value="Escolarizada">Escolarizada</option>
+                        <option value="Sabatina">Sabatina</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="promedio">Promedio de preparatoria</label>
+                    <input type="number" step="0.01" min="0" max="10" id="promedio" name="promedio" placeholder="Ej: 8.7" required>
+                </div>
+                <button type="submit" class="btn">Calcular</button>
+                <div id="resultado" class="result">
+                    <p><strong>Costo normal:</strong> <span id="costo-normal">—</span></p>
+                    <p><strong>Beca aplicada:</strong> <span id="monto-beca">—</span></p>
+                    <p class="final"><strong>Cuota final mensual:</strong> <span id="cuota-final">—</span></p>
+                </div>
+            </form>
+            <p class="note">
+                Reglas: Regular (Escolarizada $2,800 | Sabatina $3,200). Especializada (Escolarizada $4,000 | Sabatina $4,300).
+                Becas: ≥9 = 35%, ≥8 y <9 = 25%, ≥7 y <8 = 10%, <7 = sin beca.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>© <span id="year"></span> UPEM Ecatepec — Proyecto académico</small>
+    </footer>
+
+    <script>
+        // Año en el footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Calculadora de beca
+        const becaForm = document.getElementById('beca-form');
+        if (becaForm) {
+            console.log('Script de la calculadora de beca cargado.');
+
+            const especializadas = new Set([
+                'Gastronomía', 'Criminalística', 'Criminología', 'Odontología', 'Terapia Física y Rehabilitación'
+            ]);
+            function costoBase(modalidad, esEspecializada){
+                if(!esEspecializada){
+                    return modalidad === 'Escolarizada' ? 2800 : 3200;
+                }else{
+                    return modalidad === 'Escolarizada' ? 4000 : 4300;
+                }
+            }
+            function porcentajeBeca(prom){
+                if(prom >= 9) return 0.35;
+                if(prom >= 8) return 0.25;
+                if(prom >= 7) return 0.10;
+                return 0.0;
+            }
+            becaForm.addEventListener('submit', (e)=>{
+                e.preventDefault(); 
+                
+                console.log('Formulario enviado, calculando beca...');
+                const carrera = document.getElementById('carrera').value;
+                const modalidad = document.getElementById('modalidad').value;
+                const promedio = parseFloat(document.getElementById('promedio').value);
+                if(Number.isNaN(promedio) || promedio < 0 || promedio > 10){
+                    alert('Ingresa un promedio entre 0 y 10');
+                    return;
+                }
+                const esEsp = especializadas.has(carrera);
+                const base = costoBase(modalidad, esEsp);
+                const p = porcentajeBeca(promedio);
+                const beca = base * p;
+                const final = base - beca;
+                const mxn = n => `$${n.toLocaleString('es-MX', {maximumFractionDigits:2})} MXN`;
+                document.getElementById('costo-normal').textContent = mxn(base);
+                document.getElementById('monto-beca').textContent = `${mxn(beca)} (${Math.round(p*100)}%)`;
+                document.getElementById('cuota-final').textContent = mxn(final);
+            });
+        }
+    </script>
+</body>
+</html>
